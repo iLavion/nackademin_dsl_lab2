@@ -1,8 +1,8 @@
+#include <iostream>
+
 #include "linked_list.h"
 #include "parentheses.h"
 #include "print_queue.h"
-
-#include <iostream>
 
 int main() {
     LinkedList list;
@@ -14,8 +14,8 @@ int main() {
     std::cout << '\n';
 
     const char* text = "sensor[2] = (value + 1)";
-    std::cout << "Parenteser i '" << text << "': "
-              << (are_parentheses_balanced(text) ? "balanserade" : "inte balanserade")
+    std::cout << "Parenteser i '" << text
+              << "': " << (are_parentheses_balanced(text) ? "balanserade" : "inte balanserade")
               << '\n';
 
     PrintQueue queue;
