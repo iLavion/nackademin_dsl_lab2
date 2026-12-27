@@ -11,13 +11,21 @@ LinkedList::~LinkedList() {
 }
 
 void LinkedList::push_front(int value) {
-    // TODO: Skapa en nod och lägg den först i listan
-    (void)value;
+    // Skapa en nod och lägg den först i listan
+    head_ = new Node{value, head_};
 }
 
+
 bool LinkedList::contains(int value) const {
-    // TODO: Sök från första till sista nod
-    (void)value;
+    // Sök från första till sista nod
+    const Node* current = head_;
+    
+    while (current != nullptr) {
+    if (current->value == value) {
+        return true;
+        }
+        current = current->next;
+    }
     return false;
 }
 
@@ -28,8 +36,8 @@ bool LinkedList::remove_first(int value) {
 }
 
 bool LinkedList::empty() const {
-    // TODO: Returnera true endast när listan är tom
-    return true;
+    // Returnera true endast när listan är tom
+    return head_ == nullptr;
 }
 
 void LinkedList::print(std::ostream& output) const {
