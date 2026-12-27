@@ -30,8 +30,18 @@ bool LinkedList::contains(int value) const {
 }
 
 bool LinkedList::remove_first(int value) {
-    // TODO: Ta bort den första noden med det angivna värdet
-    (void)value;
+    // Ta bort den första noden med det angivna värdet
+    Node** current = &head_;
+
+    while (*current != nullptr) {
+        if ((*current)->value == value) {
+            Node* node_to_delete = *current;
+            *current = node_to_delete->next;
+            delete node_to_delete;
+            return true;
+        }
+        current = &((*current)->next);
+    }
     return false;
 }
 
@@ -41,6 +51,16 @@ bool LinkedList::empty() const {
 }
 
 void LinkedList::print(std::ostream& output) const {
-    // TODO: Skriv värdena från första till sista nod
-    (void)output;
+    // Skriv värdena från första till sista nod
+    const Node* current = head_;
+
+     bool first = true;
+     while (current != nullptr) {
+        if (!first) {
+            output << ' ';
+        }
+        output << current->value;
+        first = false;
+        current = current->next;
+    }
 }
