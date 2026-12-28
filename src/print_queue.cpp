@@ -10,22 +10,43 @@ PrintQueue::~PrintQueue() {
 
 void PrintQueue::enqueue(const PrintJob& job) {
     // TODO: Lägg jobbet sist i den länkade kön
-    (void)job;
+    Node* new_node = new Node{job, nullptr};
+
+    if (last_ == nullptr) {
+        first_ = new_node;
+        last_ = new_node;
+    } else {
+        last_->next = new_node;
+        last_ = new_node;
+    }
+
+    ++job_count_;
 }
 
 bool PrintQueue::dequeue(PrintJob& result) {
     // TODO: Hämta och ta bort jobbet först i kön
     // Lämna resultatparametern oförändrad om kön är tom
-    (void)result;
-    return false;
+    if (first_ == nullptr) {
+        return false;
+    }
+
+    Node* node_to_delete = first_;
+    result = node_to_delete->job;
+    first_ = node_to_delete->next;
+    if (first_ == nullptr) {
+        last_ = nullptr;
+    }
+    delete node_to_delete;
+    --job_count_;
+    return true;
 }
 
 bool PrintQueue::empty() const {
     // TODO: Returnera true endast när kön är tom
-    return true;
+    return first_ == nullptr;
 }
 
 std::size_t PrintQueue::size() const {
     // TODO: Returnera antalet jobb i kön
-    return 0;
+    return job_count_;
 }
